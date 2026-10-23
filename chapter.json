@@ -1,0 +1,104 @@
+{
+  "number": 15,
+  "slug": "planner-executor",
+  "title": "Plan, Admit, Execute, Verify",
+  "goal": "Run an actual bounded LangGraph; reject invalid plans and measure one deterministic order repair.",
+  "port": 8294,
+  "knowledge": {
+    "about": "Chapter 15: Plan, Admit, Execute, Verify. Run an actual bounded LangGraph; reject invalid plans and measure one deterministic order repair. Original partial v1.1 draft corpus; no real-device writes, independently approved content or production identity claim.",
+    "concept": "Run an actual bounded LangGraph; reject invalid plans and measure one deterministic order repair. Try one valid request and retain the denied/adverse comparison.",
+    "architecture": "React -> API -> separate planner-agent -> actual LangGraph propose/validate/repair/execute/finish nodes -> native MCP -> PostgreSQL source and arithmetic verification.",
+    "patterns": "Validate the complete plan before dispatch; execute only fixed permitted capabilities. One deterministic order repair can fix the retained ordering case, never unknown tools or increased bounds. In-memory graph execution is not durable checkpointing.",
+    "formulas": "calls <= max_calls <= 3; plan_steps <= max_steps <= 3; repairs <= 1. Compare the same wrong-order candidate with repair off/on, retaining both outcomes.",
+    "glossary": "Plan: bounded candidate operations, not permission. Executor: admitted tool caller. Verifier: deterministic contract. LangGraph: actual state/conditional-edge execution. Repair: one explicit order correction, not unrestricted LLM reflection.",
+    "models": "The new labs use deterministic routing, source/arithmetic checks and candidate plans. Azure remains opt-in for the shared comparison proposer, not authorization. No live-Azure, learner-success or model-reflection claim is implied.",
+    "code": "chapter_features.py registers the chapter API. routing.py and separate specialist modules implement Chapter 13. pack_workflow.py/workflow_worker.py separate durable orchestration and I/O in Chapter 14. planning.py/planner_agent.py run Chapter 15's actual graph. lab_contracts.py shares source and arithmetic oracles.",
+    "tools": "Python, FastAPI, Pydantic, SQLAlchemy, PostgreSQL, native MCP, React, TypeScript, Vite, Docker Compose, pytest and Playwright. Temporal actually runs Chapter 14 with its UI and worker; LangGraph actually runs Chapter 15. Installed dependencies are not claimed as execution by other chapters. No embeddings/vector service."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "question": "When is the entire candidate plan checked?",
+      "options": [
+        "Before its first tool call",
+        "Only after the last call",
+        "Only in React",
+        "Only after failure"
+      ],
+      "correct": 0,
+      "explanation": "Before its first tool call."
+    },
+    {
+      "id": "q2",
+      "question": "Can repair increase the allowance?",
+      "options": [
+        "Always",
+        "No",
+        "Only for unknown tools",
+        "Only after a retry"
+      ],
+      "correct": 1,
+      "explanation": "No."
+    },
+    {
+      "id": "q3",
+      "question": "What is the repair bound?",
+      "options": [
+        "An unlimited reflection loop",
+        "One extra permission",
+        "At most one deterministic order repair",
+        "An exam score"
+      ],
+      "correct": 2,
+      "explanation": "At most one deterministic order repair."
+    },
+    {
+      "id": "q4",
+      "question": "What happens to an unknown plan tool?",
+      "options": [
+        "It is installed",
+        "It is guessed",
+        "It becomes a new scope",
+        "Denied without dispatch"
+      ],
+      "correct": 3,
+      "explanation": "Denied without dispatch."
+    },
+    {
+      "id": "q5",
+      "question": "What framework actually executes this graph?",
+      "options": [
+        "Temporal in this lab",
+        "LangGraph",
+        "A CSS animation",
+        "An unused logo"
+      ],
+      "correct": 1,
+      "explanation": "LangGraph."
+    },
+    {
+      "id": "q6",
+      "question": "Does this repair demonstrate LLM reflection quality?",
+      "options": [
+        "Yes",
+        "Only when green",
+        "No, it is a retained deterministic comparison",
+        "Only with two steps"
+      ],
+      "correct": 2,
+      "explanation": "No, it is a retained deterministic comparison."
+    },
+    {
+      "id": "q7",
+      "question": "What must survive an execution failure?",
+      "options": [
+        "Already verified results and attempted-work events",
+        "A fake success",
+        "A higher budget",
+        "A new authority grant"
+      ],
+      "correct": 0,
+      "explanation": "Already verified results and attempted-work events."
+    }
+  ]
+}
